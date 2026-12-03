@@ -17,6 +17,14 @@
   .imgWrap { height: 100%; }
 }
 
+.wide {
+  grid-column: 1 / -1;
+  height: 420px;
+
+  @include tablet { height: 360px; }
+  @include mobile { height: auto; }
+}
+
 .imgWrap {
   position: relative;
   height: 100%;

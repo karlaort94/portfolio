@@ -9,6 +9,7 @@ import TravelyPage from './pages/projects/TravelyPage'
 import DrGuzmanPage from './pages/projects/DrGuzmanPage'
 import LattentePage from './pages/projects/LattentePage'
 import LittleDarlingPage from './pages/projects/LittleDarlingPage'
+import ArtOfEspressoPage from './pages/projects/ArtOfEspressoPage'
 
 export default function App() {
   return (
@@ -23,6 +24,7 @@ export default function App() {
         <Route path="/drguzman" element={<DrGuzmanPage />} />
         <Route path="/lattente" element={<LattentePage />} />
         <Route path="/littledarling" element={<LittleDarlingPage />} />
+        <Route path="/artofespresso" element={<ArtOfEspressoPage />} />
       </Routes>
       <Footer />
     </BrowserRouter>

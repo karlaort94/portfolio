@@ -4,6 +4,7 @@ export type ProjectSlug =
   | 'drguzman'
   | 'lattente'
   | 'littledarling'
+  | 'artofespresso'
 
 export interface ProjectCard {
   slug: ProjectSlug
@@ -11,6 +12,7 @@ export interface ProjectCard {
   category: string
   image: string
   tall?: boolean
+  wide?: boolean
 }
 
 export interface ServiceItem {

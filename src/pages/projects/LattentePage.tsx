@@ -139,7 +139,7 @@ export default function LattentePage() {
         </Reveal>
       </ProjectSection>
 
-      <NextProject slug="nescafe" />
+      <NextProject slug="artofespresso" />
     </main>
   )
 }

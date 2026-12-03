@@ -32,6 +32,13 @@ export const projectCards: ProjectCard[] = [
     category: 'Branding & Packaging · Argentina / NY',
     image: '/images/lattente.png',
   },
+  {
+    slug: 'artofespresso',
+    name: 'The Art of Espresso',
+    category: 'Little Darling Coffee · Canada',
+    image: '/images/artofespresso.png',
+    wide: true,
+  },
 ]
 
 export const nextProject: Record<ProjectSlug, ProjectSlug> = {
@@ -39,7 +46,8 @@ export const nextProject: Record<ProjectSlug, ProjectSlug> = {
   travely: 'drguzman',
   drguzman: 'littledarling',
   littledarling: 'lattente',
-  lattente: 'nescafe',
+  lattente: 'artofespresso',
+  artofespresso: 'nescafe',
 }
 
 export const projectName: Record<ProjectSlug, string> = {
@@ -48,4 +56,5 @@ export const projectName: Record<ProjectSlug, string> = {
   drguzman: 'Dr. Guzmán',
   littledarling: 'Little Darling Coffee',
   lattente: 'Lattente',
+  artofespresso: 'The Art of Espresso',
 }

@@ -8,13 +8,15 @@ interface ProjectHeroProps {
   subtitle: string
   role?: string
   tools?: string
+  projectType?: string
   year?: string
 }
 
-export default function ProjectHero({ category, title, subtitle, role, tools, year }: ProjectHeroProps) {
+export default function ProjectHero({ category, title, subtitle, role, tools, projectType, year }: ProjectHeroProps) {
   const meta = [
     { label: 'Role', value: role },
     { label: 'Tools', value: tools },
+    { label: 'Project Type', value: projectType },
     { label: 'Year', value: year },
   ].filter(m => m.value)
 

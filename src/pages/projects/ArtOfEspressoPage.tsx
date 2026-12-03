@@ -8,6 +8,10 @@ export default function ArtOfEspressoPage() {
       <ProjectHero
         title="The Art of Espresso"
         subtitle="Exploring the anatomy of coffee equipment through visual design."
+        role="Graphic Designer & Illustrator"
+        tools="Adobe Illustrator"
+        projectType="Self-initiated project"
+        year="2026"
       />
 
       <ProjectBanner

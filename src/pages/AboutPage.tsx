@@ -52,7 +52,7 @@ const education: TimelineItem[] = [
   },
   {
     year: '2017',
-    role: 'Postgraduate Diploma in Advertising',
+    role: 'Specialization in Advertising',
     place: 'Universidad Autónoma de Guadalajara — Mexico',
     desc: 'WES Canadian Equivalency: Postgraduate diploma (one year)',
   },

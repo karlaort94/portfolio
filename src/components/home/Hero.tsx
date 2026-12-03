@@ -8,7 +8,7 @@ export default function Hero() {
       <div className={styles.content}>
         <Reveal as="div" className={styles.label}>
           <span className="section-label__rule" />
-          <span>UX/UI &amp; Brand Designer</span>
+          <span>Graphic &amp; Visual Designer</span>
         </Reveal>
 
         <Reveal as="h1" className={styles.name}>
@@ -21,8 +21,8 @@ export default function Hero() {
         </Reveal>
 
         <Reveal as="p" className={styles.desc}>
-          I design digital products and visual identities that are clear, meaningful,
-          and human-centered. Based in Canada — working globally.
+          I transform complex ideas into meaningful visual experiences through graphic design,
+          illustration, branding and digital design. Based in Canada — working globally.
         </Reveal>
 
         <Reveal as="div" className={styles.actions}>

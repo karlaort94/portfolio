@@ -8,7 +8,7 @@ export default function Footer({ dark = false }: FooterProps) {
   return (
     <footer className={`${styles.footer} ${dark ? styles.dark : ''}`}>
       <span>© 2025 Karla Ortega</span>
-      <span>UX/UI &amp; Brand Designer</span>
+      <span>Graphic &amp; Visual Designer</span>
     </footer>
   )
 }

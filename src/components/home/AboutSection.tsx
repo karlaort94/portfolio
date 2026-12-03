@@ -3,10 +3,10 @@ import Reveal from '../ui/Reveal'
 import styles from './AboutSection.module.scss'
 
 const skills = [
-  { name: 'UX Design', desc: 'Research, wireframes, user flows, usability testing' },
-  { name: 'UI Design', desc: 'High-fidelity interfaces, design systems, components' },
-  { name: 'Branding', desc: 'Visual identity, packaging, brand guidelines' },
-  { name: 'Motion', desc: 'Micro-interactions and transitions in After Effects' },
+  { name: 'Graphic Design', desc: 'Visual communication, typography, composition and graphic assets for print and digital media.' },
+  { name: 'Brand Identity', desc: 'Logos, visual systems, typography, colour palettes and brand guidelines.' },
+  { name: 'Packaging Design', desc: 'Product labels, packaging systems, mockups and production-ready artwork.' },
+  { name: 'UX/UI Design', desc: 'User research, information architecture, intuitive interfaces and accessible design systems.' },
 ]
 
 export default function AboutSection() {

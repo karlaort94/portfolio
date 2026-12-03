@@ -22,9 +22,10 @@ export default function TimelineSection({ heading, headingEm, items, label }: Ti
       <div className={styles.list}>
         {items.map((item, i) => (
           <Reveal key={i} as="div" className={styles.item}>
-            <span className={styles.year}>{item.year}</span>
+            {item.year && <span className={styles.year}>{item.year}</span>}
             <p className={styles.role}>{item.role}</p>
             <p className={styles.place}>{item.place}</p>
+            {item.desc && <p className={styles.desc}>{item.desc}</p>}
           </Reveal>
         ))}
       </div>

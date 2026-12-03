@@ -34,9 +34,9 @@ export const projectCards: ProjectCard[] = [
   },
   {
     slug: 'artofespresso',
-    name: 'The Art of Espresso',
-    category: 'Little Darling Coffee · Canada',
-    image: '/images/artofespresso.png',
+    name: 'Little Darling Coffee — Barista Training Manual',
+    category: 'Instructional Design · Vector Illustration · Editorial Design',
+    image: '/images/artofespresso.webp',
     wide: true,
   },
 ]
@@ -56,5 +56,5 @@ export const projectName: Record<ProjectSlug, string> = {
   drguzman: 'Dr. Guzmán',
   littledarling: 'Little Darling Coffee',
   lattente: 'Lattente',
-  artofespresso: 'The Art of Espresso',
+  artofespresso: 'Barista Training Manual',
 }

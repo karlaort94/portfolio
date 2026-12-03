@@ -10,14 +10,20 @@ interface ProjectHeroProps {
   tools?: string
   projectType?: string
   year?: string
+  client?: string
+  audience?: string
+  deliverables?: string
 }
 
-export default function ProjectHero({ category, title, subtitle, role, tools, projectType, year }: ProjectHeroProps) {
+export default function ProjectHero({ category, title, subtitle, role, tools, projectType, year, client, audience, deliverables }: ProjectHeroProps) {
   const meta = [
+    { label: 'Client / Brand', value: client },
     { label: 'Role', value: role },
     { label: 'Tools', value: tools },
     { label: 'Project Type', value: projectType },
     { label: 'Year', value: year },
+    { label: 'Audience', value: audience },
+    { label: 'Deliverables', value: deliverables },
   ].filter(m => m.value)
 
   return (

@@ -36,7 +36,7 @@ export const projectCards: ProjectCard[] = [
     slug: 'artofespresso',
     name: 'Little Darling Coffee — Barista Training Manual',
     category: 'Instructional Design · Vector Illustration · Editorial Design',
-    image: '/images/artofespresso.png',
+    image: '/images/artofespresso.webp',
     wide: true,
   },
 ]

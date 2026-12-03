@@ -28,7 +28,7 @@ export default function Hero() {
         <Reveal as="div" className={styles.actions}>
           <a href="/#work" className={styles.btnDark}>View Work</a>
           <a
-            href="/KOResume.pdf"
+            href="/Karla_Ortega_CV.pdf"
             target="_blank"
             rel="noreferrer"
             className={styles.btnLink}

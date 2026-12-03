@@ -10,7 +10,7 @@ export default function ArtOfEspressoPage() {
         subtitle="Exploring the anatomy of coffee equipment through visual design."
         role="Graphic Designer & Illustrator"
         tools="Adobe Illustrator"
-        projectType="Self-initiated project"
+        projectType="Product Illustration · Little Darling Coffee"
         year="2026"
       />
 

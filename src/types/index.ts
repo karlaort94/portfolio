@@ -19,9 +19,10 @@ export interface ServiceItem {
 }
 
 export interface TimelineItem {
-  year: string
+  year?: string
   role: string
   place: string
+  desc?: string
 }
 
 export interface ScreenItem {

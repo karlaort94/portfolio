@@ -11,29 +11,25 @@ export default function IntroSection() {
       <div className={styles.body}>
         <div className={styles.left}>
           <Reveal as="p" className={styles.text}>
-            Hello, I'm Karla a Graphic Designer and UX/UI Designer with experience creating advertising campaigns for
-            restaurants, bars, hospitals, and gyms. I specialize in combining visual creativity with a
-            focus on user experience and brand identity. I bring a strong eye
-            for detail, composition, and meaningful aesthetics to every project.
+            Hello, I'm Karla, a Graphic &amp; Visual Designer based in Edmonton, Alberta, with over a
+            decade of experience in graphic design, branding, visual communication and digital design.
           </Reveal>
           <Reveal as="p" className={styles.text}>
-            I believe great design lives at the intersection of beauty and function — where
-            visual systems meet human behavior. I'm currently focused on building digital
-            products that are intuitive, accessible, and visually cohesive.
+            My process combines research, creativity and precision. I translate complex ideas into
+            clear, functional and visually engaging solutions across print and digital platforms.
           </Reveal>
         </div>
 
         <div className={styles.right}>
           <Reveal as="p" className={styles.text}>
-            My process blends research and intuition — I begin by understanding the problem,
-            then explore ideas visually until the solution feels inevitable. Whether I'm
-            designing an app flow or a packaging system, I treat every project as an opportunity
-            to communicate something true.
+            My experience spans brand identities, packaging, vector graphics, editorial layouts and
+            user-centred digital experiences. I believe great design balances aesthetics, clarity
+            and functionality.
           </Reveal>
           <Reveal as="p" className={styles.text}>
-            Proficient in Adobe Illustrator, Photoshop, InDesign, and Figma, with proven experience
-            developing branding assets, technical illustrations, and optimized images for both print
-            and digital platforms.
+            Working with Adobe Illustrator, Photoshop, InDesign and Figma, I develop cohesive visual
+            systems and production-ready artwork with a strong focus on accuracy, consistency and
+            attention to detail.
           </Reveal>
         </div>
 

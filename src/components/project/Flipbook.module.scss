@@ -1,0 +1,253 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+$page-ratio: calc(612 / 792);
+
+.flipbook {
+  margin-top: 3.5rem;
+  outline: none;
+  user-select: none;
+
+  &:focus-visible .stage {
+    outline: 2px solid $terracotta;
+    outline-offset: 8px;
+    border-radius: 4px;
+  }
+}
+
+.stage {
+  background: $cream-2;
+  border-radius: 4px;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+// ── Desktop: two-page spread ───────────────────────────────────────────
+.book {
+  position: relative;
+  // Fit the open book within the viewport height so it never gets cropped
+  width: min(100%, 940px, calc((100vh - 300px) * 2 * #{$page-ratio}));
+  aspect-ratio: calc(2 * #{$page-ratio});
+  perspective: 2400px;
+  transition: transform 0.7s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.closedFront { transform: translateX(-25%); }
+.closedBack  { transform: translateX(25%); }
+
+.page {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  cursor: pointer;
+
+  &:empty { pointer-events: none; }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    box-shadow: 0 18px 40px -18px rgba($dark, 0.35);
+  }
+}
+
+.left  {
+  left: 0;
+  img { border-radius: 3px 0 0 3px; }
+}
+
+.right {
+  left: 50%;
+  img { border-radius: 0 3px 3px 0; }
+}
+
+// Soft fold shading in the middle of an open spread
+.spine {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 60px;
+  height: 100%;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba($dark, 0.08) 40%,
+    rgba($dark, 0.18) 50%,
+    rgba($dark, 0.08) 60%,
+    transparent 100%
+  );
+}
+
+// The page that turns
+.leaf {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  animation-timing-function: cubic-bezier(0.645, 0.045, 0.355, 1);
+  animation-fill-mode: both;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.leafNext { animation-name: flipNext; }
+.leafPrev { animation-name: flipPrev; }
+
+@keyframes flipNext {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(-180deg); }
+}
+
+@keyframes flipPrev {
+  from { transform: rotateY(-180deg); }
+  to   { transform: rotateY(0deg); }
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &:empty { display: none; }
+}
+
+.front img { border-radius: 0 3px 3px 0; }
+
+.back {
+  transform: rotateY(180deg);
+  img { border-radius: 3px 0 0 3px; }
+}
+
+// ── Mobile: one page at a time ─────────────────────────────────────────
+.single {
+  width: min(100%, 420px);
+  aspect-ratio: $page-ratio;
+}
+
+.singlePage {
+  width: 100%;
+  height: 100%;
+  animation: fadeIn 0.35s ease;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 3px;
+    box-shadow: 0 14px 30px -14px rgba($dark, 0.35);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+// ── Controls ───────────────────────────────────────────────────────────
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.75rem;
+
+  button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid $brown-light;
+    background: transparent;
+    color: $dark;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+
+    &:hover:not(:disabled) {
+      background: $terracotta;
+      border-color: $terracotta;
+      color: $cream;
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+  }
+}
+
+.counter {
+  min-width: 5.5rem;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: $brown-mid;
+}
+
+.thumbs {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.thumb {
+  width: 44px;
+  aspect-ratio: $page-ratio;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 2px;
+  background: none;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.2s, border-color 0.2s;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &:hover { opacity: 0.85; }
+}
+
+.thumbActive {
+  opacity: 1;
+  border-color: $terracotta;
+}
+
+.hint {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: $brown-light;
+}
+
+@include mobile {
+  .thumbs { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book { transition: none; }
+  .leaf { animation-duration: 1ms !important; }
+  .singlePage { animation: none; }
+}

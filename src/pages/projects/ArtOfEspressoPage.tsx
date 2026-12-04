@@ -1,8 +1,14 @@
 import ProjectHero from '../../components/project/ProjectHero'
 import ProjectBanner from '../../components/project/ProjectBanner'
 import ProjectSection from '../../components/project/ProjectSection'
+import Flipbook from '../../components/project/Flipbook'
 import NextProject from '../../components/project/NextProject'
 import Reveal from '../../components/ui/Reveal'
+
+const manualPages = Array.from(
+  { length: 10 },
+  (_, i) => `/images/artofespresso/manual/page-${String(i + 1).padStart(2, '0')}.jpg`,
+)
 
 export default function ArtOfEspressoPage() {
   return (
@@ -56,6 +62,7 @@ export default function ArtOfEspressoPage() {
         <Reveal as="p" className="p-body">
           The Barista Training Manual combines vector illustrations, instructional graphics and editorial design into a cohesive learning resource designed to support new baristas throughout their training.
         </Reveal>
+        <Flipbook pages={manualPages} title="Barista Training Manual" />
       </ProjectSection>
 
       <ProjectSection label="Project Outcome">

@@ -4,6 +4,10 @@ import styles from './Flipbook.module.scss'
 interface FlipbookProps {
   pages: string[]
   title: string
+  /** Treat the last page as a back cover: the book closes on it, shown alone. */
+  backCover?: boolean
+  /** Colour of the blank inside-back-cover page added when needed. */
+  paperColor?: string
 }
 
 type Flip = { dir: 'next' | 'prev'; from: number } | null
@@ -22,14 +26,29 @@ function useIsSinglePage() {
   return single
 }
 
-export default function Flipbook({ pages, title }: FlipbookProps) {
+export default function Flipbook({ pages, title, backCover = false, paperColor = '#F4ECE1' }: FlipbookProps) {
   const single = useIsSinglePage()
   const total = pages.length
-  // Desktop: spread s shows pages (2s, 2s+1), 1-based; page 0 / total+1 are empty.
-  const lastSpread = Math.floor(total / 2)
-  // One position for both layouts: the page being viewed (0 = closed cover side).
+
+  // Desktop layout works in "slots": slot 1 is the front cover (alone, on the right),
+  // then spreads of (2s, 2s+1). A back cover must land on a left-hand (even) slot,
+  // so when the page count is odd a blank inside-back-cover page is inserted before it.
+  const withBlank = backCover && total % 2 === 1
+  const nSlots = withBlank ? total + 1 : total
+  const slotPage = (slot: number): number | 'blank' | null => {
+    if (slot < 1 || slot > nSlots) return null
+    if (withBlank && slot === total) return 'blank'
+    if (withBlank && slot === nSlots) return total
+    return slot
+  }
+  const pageSlot = (p: number) => (withBlank && p === total ? nSlots : p)
+  const spreadPages = (t: number) =>
+    [slotPage(2 * t), slotPage(2 * t + 1)].filter((n): n is number => typeof n === 'number')
+  const lastSpread = Math.floor(nSlots / 2)
+
+  // One position for both layouts: the real page being viewed (0 = closed, before the cover).
   const [pos, setPos] = useState(0)
-  const spread = Math.floor(pos / 2)
+  const spread = Math.floor(pageSlot(pos) / 2)
   const page = Math.max(1, Math.min(total, pos))
   const [flip, setFlip] = useState<Flip>(null)
   const touchX = useRef<number | null>(null)
@@ -37,8 +56,6 @@ export default function Flipbook({ pages, title }: FlipbookProps) {
   useEffect(() => {
     pages.forEach(src => { const img = new Image(); img.src = src })
   }, [pages])
-
-  const src = (n: number) => (n >= 1 && n <= total ? pages[n - 1] : null)
 
   const canPrev = single ? page > 1 : spread > 0
   const canNext = single ? page < total : spread < lastSpread
@@ -53,9 +70,11 @@ export default function Flipbook({ pages, title }: FlipbookProps) {
     if (dir === 'prev' && spread <= 0) return
     setFlip({ dir, from: spread })
     window.setTimeout(() => {
-      setPos((spread + (dir === 'next' ? 1 : -1)) * 2)
+      const t = spread + (dir === 'next' ? 1 : -1)
+      setPos(t === 0 ? 0 : spreadPages(t)[0])
       setFlip(null)
     }, FLIP_MS)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [flip, single, spread, page, lastSpread, total])
 
   const jumpTo = (n: number) => {
@@ -94,18 +113,22 @@ export default function Flipbook({ pages, title }: FlipbookProps) {
 
   // Centre the closed book (front cover / back cover) like a real book.
   const target = flip ? flip.from + (flip.dir === 'next' ? 1 : -1) : spread
-  const shift = target === 0 ? 'closedFront' : (target * 2 + 1 > total ? 'closedBack' : '')
+  const shift = target === 0 ? 'closedFront' : (target * 2 + 1 > nSlots ? 'closedBack' : '')
 
-  const pageImg = (n: number) => {
-    const s = src(n)
-    return s ? <img src={s} alt={`${title} — page ${n}`} draggable={false} /> : null
+  const pageImg = (n: number) => (
+    <img src={pages[n - 1]} alt={`${title} — page ${n}`} draggable={false} />
+  )
+
+  // Renders whatever sits in a desktop slot: a page, the blank inside cover, or nothing.
+  const slotContent = (slot: number) => {
+    const p = slotPage(slot)
+    if (p === null) return null
+    if (p === 'blank') return <div className={styles.blank} style={{ background: paperColor }} />
+    return pageImg(p)
   }
 
-  const counter = single
-    ? `${page} / ${total}`
-    : [spread * 2, spread * 2 + 1].filter(n => n >= 1 && n <= total).join('–') + ` / ${total}`
-
-  const activePages = single ? [page] : [spread * 2, spread * 2 + 1]
+  const activePages = single ? [page] : spreadPages(spread)
+  const counter = `${activePages.join('–')} / ${total}`
 
   return (
     <div
@@ -124,18 +147,18 @@ export default function Flipbook({ pages, title }: FlipbookProps) {
         ) : (
           <div className={`${styles.book} ${shift ? styles[shift] : ''}`}>
             <div className={`${styles.page} ${styles.left}`} onClick={() => go('prev')}>
-              {pageImg(leftPage)}
+              {slotContent(leftPage)}
             </div>
             <div className={`${styles.page} ${styles.right}`} onClick={() => go('next')}>
-              {pageImg(rightPage)}
+              {slotContent(rightPage)}
             </div>
             {leaf && (
               <div
                 className={`${styles.leaf} ${leaf.dir === 'next' ? styles.leafNext : styles.leafPrev}`}
                 style={{ animationDuration: `${FLIP_MS}ms` }}
               >
-                <div className={`${styles.face} ${styles.front}`}>{pageImg(leaf.front)}</div>
-                <div className={`${styles.face} ${styles.back}`}>{pageImg(leaf.back)}</div>
+                <div className={`${styles.face} ${styles.front}`}>{slotContent(leaf.front)}</div>
+                <div className={`${styles.face} ${styles.back}`}>{slotContent(leaf.back)}</div>
               </div>
             )}
             {!shift && <div className={styles.spine} />}
